@@ -1,0 +1,29 @@
+name: Run agent team
+
+on:
+  schedule:
+    # Every 6 hours. Adjust freely — more often costs more API tokens, less often means slower reactions.
+    - cron: "0 */6 * * *"
+  workflow_dispatch: {} # lets you trigger a run manually from the GitHub Actions tab
+
+jobs:
+  run-agents:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run orchestrator
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          GITHUB_TOKEN: ${{ secrets.BUILDER_DISPATCH_TOKEN }}
+          GITHUB_REPO: ${{ github.repository }}
+        run: node agents/orchestrator.js
