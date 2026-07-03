@@ -1,0 +1,5 @@
+{
+  "name": "receiptiq",
+  "compatibility_date": "2026-07-03",
+  "main": "api/extract.js"
+}
